@@ -1,0 +1,254 @@
+{
+ "primary_metric": "macro_f1",
+ "direction": "max",
+ "metric_labels": {
+  "macro_f1": "macro-F1 (test)",
+  "accuracy": "exactitude (test)",
+  "invalid_output_rate": "taux de sorties invalides",
+  "critical_class_recall": "rappel de la classe critique",
+  "out_of_task_accuracy": "exactitude hors tâche",
+  "mean_completion_tokens": "longueur moyenne des sorties (jetons)",
+  "reward_mean": "récompense moyenne (test)",
+  "train_seconds": "durée d'entraînement (s)"
+ },
+ "dataset": {
+  "name": "DeepPavlov/banking77_fr",
+  "config": "default",
+  "split": "test",
+  "n_examples": 800
+ },
+ "approaches": [
+  {
+   "name": "Modèle de base (sans entraînement)",
+   "role": "reference",
+   "metrics": {
+    "macro_f1": 0.1807764669502427,
+    "accuracy": 0.2225,
+    "invalid_output_rate": 0.02,
+    "critical_class_recall": 0.35,
+    "out_of_task_accuracy": 0.26875,
+    "mean_completion_tokens": 6.5575,
+    "reward_mean": 0.2205,
+    "train_seconds": null
+   },
+   "ci95": {
+    "macro_f1": [
+     0.15732076440286882,
+     0.2010821286506629
+    ],
+    "accuracy": [
+     0.1925,
+     0.2525
+    ],
+    "invalid_output_rate": [
+     0.01125,
+     0.03
+    ],
+    "critical_class_recall": [
+     0.2,
+     0.5116279069767442
+    ],
+    "out_of_task_accuracy": [
+     0.23875,
+     0.29875
+    ],
+    "mean_completion_tokens": [
+     6.375,
+     6.745
+    ],
+    "reward_mean": [
+     0.19050000000000003,
+     0.250625
+    ]
+   },
+   "latency_ms": {
+    "p50": 208.43,
+    "p95": 383.13,
+    "n": 50.0
+   },
+   "notes": "Modèle d'instruction tel quel ; contrôle positif à 2 choix : 62%."
+  },
+  {
+   "name": "SFT LoRA (référence)",
+   "role": "reference",
+   "metrics": {
+    "macro_f1": 0.8710165805599572,
+    "accuracy": 0.87,
+    "invalid_output_rate": 0.0,
+    "critical_class_recall": 0.925,
+    "out_of_task_accuracy": 0.44375,
+    "mean_completion_tokens": 4.9825,
+    "reward_mean": 0.87,
+    "train_seconds": 110.67611378699993
+   },
+   "ci95": {
+    "macro_f1": [
+     0.8467903945575455,
+     0.8940034990192876
+    ],
+    "accuracy": [
+     0.84625,
+     0.895
+    ],
+    "invalid_output_rate": [
+     0.0,
+     0.0
+    ],
+    "critical_class_recall": [
+     0.8235294117647058,
+     1.0
+    ],
+    "out_of_task_accuracy": [
+     0.40875,
+     0.4775
+    ],
+    "mean_completion_tokens": [
+     4.875,
+     5.09125
+    ],
+    "reward_mean": [
+     0.84625,
+     0.895
+    ]
+   },
+   "latency_ms": {
+    "p50": 281.74,
+    "p95": 547.1,
+    "n": 50.0
+   },
+   "notes": "LoRA r=16, 189 pas (~3.0 époques), lr 0.0002, lots de 16."
+  },
+  {
+   "name": "GRPO depuis la base",
+   "role": "new",
+   "metrics": {
+    "macro_f1": 0.2874802070300919,
+    "accuracy": 0.38875,
+    "invalid_output_rate": 0.0,
+    "critical_class_recall": 0.85,
+    "out_of_task_accuracy": 0.34,
+    "mean_completion_tokens": 4.88125,
+    "reward_mean": 0.38875,
+    "train_seconds": 422.14341107200045
+   },
+   "ci95": {
+    "macro_f1": [
+     0.2630121535662321,
+     0.3082614248054751
+    ],
+    "accuracy": [
+     0.355,
+     0.4225
+    ],
+    "invalid_output_rate": [
+     0.0,
+     0.0
+    ],
+    "critical_class_recall": [
+     0.7297297297297297,
+     0.9534883720930233
+    ],
+    "out_of_task_accuracy": [
+     0.3075,
+     0.37375
+    ],
+    "mean_completion_tokens": [
+     4.7725,
+     4.9975
+    ],
+    "reward_mean": [
+     0.355,
+     0.4225
+    ]
+   },
+   "latency_ms": {
+    "p50": 239.9,
+    "p95": 497.24,
+    "n": 50.0
+   },
+   "notes": "45 pas de GRPO (16 demandes × 8 réponses), KL β=0.02 vers le modèle de base, lr 5e-05."
+  },
+  {
+   "name": "SFT puis GRPO",
+   "role": "new",
+   "metrics": {
+    "macro_f1": 0.8904256771194424,
+    "accuracy": 0.89,
+    "invalid_output_rate": 0.0,
+    "critical_class_recall": 0.95,
+    "out_of_task_accuracy": 0.44625,
+    "mean_completion_tokens": 5.025,
+    "reward_mean": 0.89,
+    "train_seconds": 425.48709967299953
+   },
+   "ci95": {
+    "macro_f1": [
+     0.8665652095002401,
+     0.9109149759210207
+    ],
+    "accuracy": [
+     0.8675,
+     0.9125
+    ],
+    "invalid_output_rate": [
+     0.0,
+     0.0
+    ],
+    "critical_class_recall": [
+     0.8627450980392157,
+     1.0
+    ],
+    "out_of_task_accuracy": [
+     0.41375,
+     0.48
+    ],
+    "mean_completion_tokens": [
+     4.92375,
+     5.13875
+    ],
+    "reward_mean": [
+     0.8675,
+     0.9125
+    ]
+   },
+   "latency_ms": {
+    "p50": 268.02,
+    "p95": 546.59,
+    "n": 50.0
+   },
+   "notes": "SFT 111 s puis 35 pas de GRPO (315 s), KL β=0.02 vers le modèle SFT."
+  }
+ ],
+ "phase": "public",
+ "scale": "full",
+ "seed": 42,
+ "date": "2026-12-23T03:32:16+00:00",
+ "environment": {
+  "python": "3.13.18",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": 2,
+  "ram_gb": 12.7,
+  "device": "cuda",
+  "gpu": {
+   "name": "Tesla T4",
+   "memory_gb": 14.6
+  },
+  "scale": "full",
+  "versions": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "datasets": "5.0.1",
+   "sentence-transformers": "5.7.0",
+   "scikit-learn": "1.6.1",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "openai": "2.54.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
